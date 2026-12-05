@@ -65,7 +65,7 @@ only. The Build README workflow regenerates everything when the change reaches `
 
 - Claim anything you can't point to in the repo, its README or its live site. No invented
   features, metrics, users, employers or dates.
-- Change `name`, `headline`, `status`, `meta`, `links`, `stats`, `skills` or `guestbook` unless
+- Change `name`, `headline`, `status`, `meta`, `links`, `stats` or `skills` unless
   the owner asked. Suggest those in the PR body instead.
 - Remove a private project because GitHub can't see it.
 - Edit `README.md`, `assets/`, `data/` or workflows, or push to `main`.

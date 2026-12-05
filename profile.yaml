@@ -94,20 +94,6 @@ projects:
       episodes, rate, search and undo, no IDs needed.
     stack: [TypeScript, Bun, MCP, OAuth, GraphQL]
 
-  - repo: wwelden/Loop-Speed-Benchmark
-    name: Loop Speed Benchmark
-    category: systems
-    tier: featured
-    lang: Polyglot
-    summary: The same billion-iteration loop in 20+ languages, timed.
-    description: >-
-      The same billion-iteration loop in 20+ languages, timed to compare compilers, JITs and
-      interpreters.
-    stack: [C, Rust, Go, Haskell, WebAssembly, Bash]
-    links:
-      - { label: See the results, url: "https://wwelden.dev/bench" }
-      - { label: Repo, url: "https://github.com/wwelden/Loop-Speed-Benchmark" }
-
   - repo: JorgeFLarach/CVA
     name: Chefs Vs. Aliens
     category: systems
@@ -171,13 +157,8 @@ projects:
 skills:
   - group: Languages
     colored: true
-    items: [TypeScript, Go, Haskell, C, C++, C#, Python, Java, Scala, JavaScript]
+    items: [TypeScript, JavaScript, Python, Go, Haskell, C#, Java, C, C++, Scala]
   - group: Backend & data
     items: [REST APIs, MCP, OAuth, GraphQL, Webhooks, SQL, SQLite, HTMX]
   - group: Platforms & tools
     items: [Git, GitHub Actions, Bash, Bun, Linux, Vercel, Railway, Convex, Clerk, Stripe, Sentry, PostHog, Unity, Google Cloud]
-
-# Visitors sign by opening a prefilled issue; the Guestbook workflow adds them.
-guestbook:
-  title: Guestbook
-  max: 24
