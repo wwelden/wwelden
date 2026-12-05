@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="131.1" height="30" viewBox="0 0 131.1 30" role="img" aria-label="Platforms &amp; tools"><title>Platforms &amp; tools</title><style>
-.tw{animation:tw 4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
-.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:0;transform:scale(2.6)}}
-@media (prefers-reduced-motion:reduce){.tw,.pulse{animation:none}}
-</style><text x="2" y="19" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10.5" fill="#566076" letter-spacing=".12em">PLATFORMS &amp; TOOLS</text></svg>
