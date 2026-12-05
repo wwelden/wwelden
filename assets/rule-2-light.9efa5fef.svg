@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="56" viewBox="0 0 880 56" role="img" aria-label="Toolkit"><title>Toolkit</title><style>
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion:reduce){.tw,.pulse{animation:none}}
+</style><text x="2" y="39" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#a8640f" font-weight="600">02</text><text x="44" y="41" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#131a2a" font-weight="750" letter-spacing="-.01em">Toolkit</text><line x1="133.8" y1="34" x2="858" y2="34" stroke="#e4dfd2"/><path d="M870 27 L871.6 32.4 L877 34 L871.6 35.6 L870 41 L868.4 35.6 L863 34 L868.4 32.4 Z" fill="#a8640f"/></svg>
