@@ -176,3 +176,8 @@ skills:
     items: [REST APIs, MCP, OAuth, GraphQL, Webhooks, SQL, SQLite, HTMX]
   - group: Platforms & tools
     items: [Git, GitHub Actions, Bash, Bun, Linux, Vercel, Railway, Convex, Clerk, Stripe, Sentry, PostHog, Unity, Google Cloud]
+
+# Visitors sign by opening a prefilled issue; the Guestbook workflow adds them.
+guestbook:
+  title: Guestbook
+  max: 24

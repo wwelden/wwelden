@@ -5,13 +5,14 @@ name: Build README
 on:
   push:
     branches: [main]
-    paths: [profile.yaml]
+    paths: [profile.yaml, .github/workflows/build.yml]
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: build-readme
@@ -29,6 +30,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
         working-directory: .engine
+      # Also sweep the guestbook: a queued Guestbook run can be cancelled by this one, so any run
+      # picks up signatures that are still waiting.
+      - name: Sync guestbook
+        run: bun .engine/src/cli.ts guestbook --config profile.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build
         run: bun .engine/src/cli.ts build --config profile.yaml --out .
         env:

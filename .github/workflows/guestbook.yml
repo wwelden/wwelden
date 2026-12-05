@@ -1,0 +1,49 @@
+# Turns "✦ star" issues into guestbook entries, then rebuilds the README.
+# Only the issue author's login is used; issue text never reaches the README or a shell.
+name: Guestbook
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Share the README build's queue so the two never push over each other.
+concurrency:
+  group: build-readme
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    # Cheap filter; the engine re-checks the exact title and sweeps every open signing issue.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.title, 'star') || contains(github.event.issue.title, 'Star')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: wwelden/README-Builder
+          path: .engine
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+        working-directory: .engine
+      - name: Sync guestbook
+        run: bun .engine/src/cli.ts guestbook --config profile.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        run: bun .engine/src/cli.ts build --config profile.yaml --out .
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit changes
+        run: |
+          git add README.md assets data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Guestbook: add visitors"
+          git pull --rebase
+          git push
