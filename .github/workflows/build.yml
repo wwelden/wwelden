@@ -1,0 +1,44 @@
+# Rebuilds README.md and assets/ from profile.yaml with wwelden/README-Builder.
+# Runs when profile.yaml changes, every 6 hours (contribution data), and on demand.
+name: Build README
+
+on:
+  push:
+    branches: [main]
+    paths: [profile.yaml]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-readme
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: wwelden/README-Builder
+          path: .engine
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+        working-directory: .engine
+      - name: Build
+        run: bun .engine/src/cli.ts build --config profile.yaml --out .
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit changes
+        run: |
+          git add README.md assets data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild README"
+          git pull --rebase
+          git push
