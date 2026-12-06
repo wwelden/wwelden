@@ -19,6 +19,7 @@ meta:
 links:
   - { label: Portfolio, url: "https://wwelden.dev" }
   - { label: LinkedIn, url: "https://www.linkedin.com/in/wwelden/" }
+  - { label: "@WweldenDev", url: "https://x.com/WweldenDev" }
   - { label: Resume, url: Welden_Resume.pdf }
 
 # Values can use {contributions}, {longestStreak}, {currentStreak}, {publicRepos}, {followers},
